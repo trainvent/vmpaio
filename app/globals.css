@@ -1,0 +1,239 @@
+:root {
+  --ink: #151511;
+  --muted: #67675f;
+  --paper: #f7f5ef;
+  --line: #d9d5c9;
+  --accent: #2f5d50;
+  --accent-dark: #1f3f36;
+  --label: #ece7da;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(120deg, rgba(47, 93, 80, 0.1), transparent 36%),
+    radial-gradient(circle at 85% 22%, rgba(172, 61, 45, 0.12), transparent 28%),
+    var(--paper);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  width: min(1120px, calc(100% - 40px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0 44px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.brand {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+  align-items: center;
+  gap: clamp(36px, 7vw, 88px);
+  min-height: calc(100vh - 116px);
+  padding: 36px 0;
+}
+
+.copy {
+  max-width: 620px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(4.8rem, 13vw, 10rem);
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+
+.intro {
+  max-width: 520px;
+  margin: 28px 0 32px;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffdf8;
+  font-weight: 800;
+  box-shadow: 0 18px 40px rgba(47, 93, 80, 0.22);
+}
+
+.button:focus-visible,
+.navLink:focus-visible {
+  outline: 3px solid rgba(47, 93, 80, 0.28);
+  outline-offset: 4px;
+}
+
+.product {
+  display: grid;
+  place-items: center;
+  min-height: 540px;
+}
+
+.tub {
+  position: relative;
+  width: min(100%, 330px);
+  aspect-ratio: 0.72;
+  border: 1px solid rgba(21, 21, 17, 0.16);
+  border-radius: 28px 28px 22px 22px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent 22% 76%, rgba(0, 0, 0, 0.07)),
+    #fbfaf5;
+  box-shadow: 0 34px 70px rgba(49, 45, 37, 0.18);
+}
+
+.tub::after {
+  position: absolute;
+  right: 18%;
+  bottom: -34px;
+  left: 18%;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(21, 21, 17, 0.12);
+  content: "";
+  filter: blur(12px);
+}
+
+.lid {
+  position: absolute;
+  top: -34px;
+  left: 8%;
+  width: 84%;
+  height: 72px;
+  border-radius: 24px 24px 16px 16px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent 70%),
+    var(--ink);
+  box-shadow: inset 0 -9px 0 rgba(255, 255, 255, 0.08);
+}
+
+.label {
+  position: absolute;
+  inset: 24% 13% auto;
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  border: 1px solid rgba(21, 21, 17, 0.14);
+  border-radius: 8px;
+  background: var(--label);
+  color: var(--ink);
+  text-align: center;
+}
+
+.label span {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.label strong {
+  font-size: 4.4rem;
+  line-height: 0.9;
+}
+
+.label small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 28px, 560px);
+    padding-top: 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: auto;
+    padding: 52px 0 28px;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 24vw, 7rem);
+  }
+
+  .intro {
+    margin-top: 22px;
+  }
+
+  .product {
+    min-height: 390px;
+    padding-top: 28px;
+  }
+
+  .tub {
+    width: min(78vw, 260px);
+  }
+
+  .label {
+    min-height: 150px;
+  }
+
+  .label strong {
+    font-size: 3.5rem;
+  }
+}
